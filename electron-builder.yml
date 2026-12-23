@@ -1,0 +1,72 @@
+appId: com.ko.browser
+productName: K.O
+copyright: Copyright © 2026 K.O
+asar: true
+npmRebuild: false
+
+directories:
+  output: dist/release
+  buildResources: icons
+
+files:
+  - index.html
+  - electron/**/*
+  - icons/icon.icns
+  - icons/icon256.ico
+  - icons/icon256.png
+  - LICENSE.txt
+  - package.json
+  - "!website/**"
+  - "!docs/**"
+  - "!scripts/**"
+  - "!dist/**"
+  - "!**/*.backup"
+  - "!**/*.md"
+
+mac:
+  category: public.app-category.productivity
+  icon: icons/icon.icns
+  darkModeSupport: true
+  artifactName: K.O-${version}-mac-${arch}.${ext}
+  target:
+    - target: dmg
+      arch:
+        - arm64
+        - x64
+    - target: zip
+      arch:
+        - arm64
+        - x64
+  identity: null
+
+dmg:
+  title: K.O ${version}
+  backgroundColor: "#090b0e"
+  window:
+    width: 540
+    height: 360
+
+win:
+  icon: icons/icon256.ico
+  artifactName: K.O-${version}-win-${arch}.${ext}
+  target:
+    - target: nsis
+      arch:
+        - x64
+        - arm64
+    - target: portable
+      arch:
+        - x64
+        - arm64
+
+nsis:
+  oneClick: false
+  perMachine: false
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: true
+  createStartMenuShortcut: true
+  shortcutName: K.O
+  artifactName: K.O-${version}-win-${arch}-Setup.${ext}
+
+portable:
+  artifactName: K.O-${version}-win-${arch}-Portable.${ext}

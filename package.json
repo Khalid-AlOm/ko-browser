@@ -1,11 +1,11 @@
 {
-  "name": "min",
-  "productName": "Min",
-  "author": "PalmerAL",
-  "version": "1.35.7",
-  "description": "A fast, minimal browser that protects your privacy",
+  "name": "ko-browser",
+  "productName": "K.O",
+  "author": "K.O",
+  "version": "2.0.0",
+  "description": "K.O — A fast, minimal, precision-crafted browser",
   "electronVersion": "45.2.1",
-  "main": "main.build.js",
+  "main": "electron/main.js",
   "standard": {
     "globals": [
       "l",
@@ -35,7 +35,7 @@
     "dexie": "^3.0.3",
     "dragula": "github:minbrowser/dragula",
     "electron-squirrel-startup": "^1.0.0",
-    "expr-eval": "^2.0.2",
+    "mathjs": "^15.2.0",
     "node-abi": "^3.8.0",
     "papaparse": "^5.5.1",
     "pdfjs-dist": "4.2.67",
@@ -52,13 +52,13 @@
     "concurrently": "^5.2.0",
     "decomment": "^0.9.0",
     "electron": "45.2.1",
-    "electron-builder": "^24.13.3",
+    "electron-builder": "^26.18.0",
     "electron-installer-windows": "^3.0.0",
     "electron-renderify": "0.0.2",
     "prebuild-install": "^7.0.1",
     "prettier": "^2.2.1",
     "snazzy": "^9.0.0",
-    "standard": "^14.3.4"
+    "standard": "^17.1.2"
   },
   "license": "Apache-2.0",
   "scripts": {
@@ -66,7 +66,14 @@
     "test": "standard --verbose js/**/*.js main/*.js",
     "watch": "node ./scripts/watch.js",
     "startElectron": "electron . --development-mode",
-    "start": "npm run build && concurrently \"npm run watch\" \"npm run startElectron\"",
+    "start": "electron .",
+    "start:legacy": "npm run build && concurrently \"npm run watch\" \"npm run startElectron\"",
+    "dist": "electron-builder --config electron-builder.yml",
+    "dist:mac": "electron-builder --config electron-builder.yml --mac",
+    "dist:win": "electron-builder --config electron-builder.yml --win",
+    "dist:all": "electron-builder --config electron-builder.yml --mac --win",
+    "website": "python3 -m http.server 8080 --directory website",
+    "build:legacy": "npm run build",
     "buildMain": "node ./scripts/buildMain.js",
     "buildBrowser": "node ./scripts/buildBrowser.js",
     "buildBrowserStyles": "node ./scripts/buildBrowserStyles.js",
@@ -86,6 +93,6 @@
   },
   "repository": {
     "type": "git",
-    "url": "https://github.com/minbrowser/min.git"
+    "url": "https://github.com/Khalid-AlOm/ko-browser.git"
   }
 }

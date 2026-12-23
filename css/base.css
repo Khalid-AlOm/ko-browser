@@ -6,15 +6,28 @@
   font-family: ".SFNSText-Regular", "BlinkMacSystemFont", "Helvetica Neue",
     "Segoe UI", "Arial", sans-serif;
 }
-/* TODO figure out why the default focus color in Electron is orange */
-*:focus {
-  outline-color: rgb(0, 117, 255);
+/* K.O Obsidian Design Tokens */
+:root {
+  --ko-bg: #f6f7f9;
+  --ko-surface: #ffffff;
+  --ko-surface-alt: #eef0f4;
+  --ko-border: rgba(17, 22, 31, 0.1);
+  --ko-text: #11161f;
+  --ko-text-muted: #4d586b;
+  --ko-accent: #e03e22;
+  --ko-accent-hover: #c93319;
+  --ko-emerald: #0ca678;
 }
-.dark-mode *:focus {
-  outline-color: transparent;
+
+*:focus {
+  outline: none;
+}
+*:focus-visible {
+  outline: 2px solid var(--ko-accent);
+  outline-offset: 2px;
 }
 body.mac * {
-  letter-spacing: 0.4px;
+  letter-spacing: 0.2px;
 }
 [hidden] {
   display: none !important;
@@ -26,20 +39,30 @@ button {
   background: none;
   border: none;
   color: inherit;
-  outline: none;
+  cursor: pointer;
 }
 body,
 html {
-  background-color: #fff;
-  color: #000;
+  background-color: var(--ko-bg);
+  color: var(--ko-text);
   height: 100%;
   overflow: hidden;
   -webkit-user-select: none;
 }
 
+/* K.O Obsidian dark theme */
 body.dark-mode {
-  background-color: rgb(33, 37, 43);
-  color: lightgrey;
+  --ko-bg: #090b0e;
+  --ko-surface: #11161e;
+  --ko-surface-alt: #181f2b;
+  --ko-border: rgba(255, 255, 255, 0.08);
+  --ko-text: #f2f5f9;
+  --ko-text-muted: #9ba7b8;
+  --ko-accent: #ff4d2e;
+  --ko-accent-hover: #ff674d;
+  --ko-emerald: #10e5a3;
+  background-color: var(--ko-bg);
+  color: var(--ko-text);
 }
 
 h1,
@@ -47,7 +70,7 @@ h2,
 h3 {
   font-size: 5em;
   font-weight: 300;
-  opacity: 0.8;
+  opacity: 0.92;
   margin: 0.5em 0;
   color: inherit;
   text-align: center;
@@ -77,37 +100,43 @@ h1 + h2 {
   opacity: 0.666;
 }
 
+/* K.O accents */
 a {
-  color: royalblue;
+  color: var(--ko-accent);
   text-decoration: none;
 }
 
 .dark-mode a {
-  color: dodgerblue;
+  color: var(--ko-accent);
 }
 
 .dark-mode input,
 .dark-mode textarea {
-  background-color: rgb(52, 58, 68);
-  color: white;
-  border-color: transparent;
+  background-color: var(--ko-surface-alt);
+  color: var(--ko-text);
+  border-color: var(--ko-border);
+}
+
+.dark-mode input::placeholder {
+  color: var(--ko-text-muted);
 }
 
 /* styled scrollbars */
 
 .has-thin-scrollbar::-webkit-scrollbar {
   height: 0.25em;
+  width: 0.35em;
 }
 .has-thin-scrollbar::-webkit-scrollbar-track {
-  background-color: rgba(0, 0, 0, 0.05);
+  background-color: rgba(0, 0, 0, 0.04);
 }
 .has-thin-scrollbar::-webkit-scrollbar-thumb {
-  background-color: rgba(0, 0, 0, 0.175);
-  border-radius: 0.25em;
+  background-color: rgba(17, 22, 31, 0.2);
+  border-radius: 999px;
 }
 .dark-theme .has-thin-scrollbar::-webkit-scrollbar-track {
-  background-color: rgba(255, 255, 255, 0.25);
+  background-color: rgba(255, 255, 255, 0.05);
 }
 .dark-theme .has-thin-scrollbar::-webkit-scrollbar-thumb {
-  background-color: rgba(255, 255, 255, 0.6);
+  background-color: rgba(255, 77, 46, 0.45);
 }

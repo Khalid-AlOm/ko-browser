@@ -11,7 +11,7 @@ const createPackage = require('./createPackage.js')
 async function afterPackageBuilt (packagePath) {
   /* create output directory if it doesn't exist */
   if (!fs.existsSync('dist/app')) {
-    fs.mkdirSync('dist/app')
+    fs.mkdirSync('dist/app', { recursive: true })
   }
 
   let archSuffix
@@ -23,11 +23,11 @@ async function afterPackageBuilt (packagePath) {
   }
 
   /* create zip files */
-  var output = fs.createWriteStream('dist/app/' + 'Min-v' + version + '-windows' + archSuffix + '.zip')
+  var output = fs.createWriteStream('dist/app/' + 'K.O-v' + version + '-windows' + archSuffix + '.zip')
   var archive = archiver('zip', {
     zlib: { level: 9 }
   })
-  archive.directory(packagePath, 'Min-v' + version)
+  archive.directory(packagePath, 'K.O-v' + version)
   archive.pipe(output)
   await archive.finalize()
 
@@ -36,10 +36,9 @@ async function afterPackageBuilt (packagePath) {
 
   const options = {
     src: packagePath,
-    dest: 'dist/app/min-installer' + archSuffix,
+    dest: 'dist/app/ko-installer' + archSuffix,
     icon: 'icons/icon256.ico',
     animation: 'icons/windows-installer.gif',
-    licenseUrl: 'https://github.com/minbrowser/min/blob/master/LICENSE.txt',
     noMsi: true
   }
 
@@ -49,7 +48,7 @@ async function afterPackageBuilt (packagePath) {
 
   await installer(options)
     .then(function () {
-      fs.renameSync('./dist/app/min-installer' + archSuffix + '/min-' + version + '-setup.exe', './dist/app/min-' + version + archSuffix + '-setup.exe')
+      fs.renameSync('./dist/app/ko-installer' + archSuffix + '/ko-browser-' + version + '-setup.exe', './dist/app/K.O-' + version + archSuffix + '-setup.exe')
     })
     .catch(err => {
       console.error(err, err.stack)

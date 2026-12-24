@@ -321,6 +321,25 @@
     .sec-head h2 { font-size: clamp(1.7rem, 3.2vw, 2.3rem); font-weight: 800; letter-spacing: -0.02em; }
     .sec-head p { color: var(--text-2); margin-top: 8px; max-width: 560px; margin-inline: auto; }
 
+    /* DEMO VIDEO */
+    .demo-section { padding-top: 20px; }
+    .demo-frame {
+      max-width: 980px;
+      margin: 0 auto;
+      border-radius: var(--r-lg);
+      overflow: hidden;
+      border: 1px solid var(--border-strong);
+      background: #0b1220;
+      box-shadow: 0 28px 80px rgba(0, 0, 0, 0.5), 0 0 70px var(--accent-glow);
+    }
+    .demo-frame video {
+      display: block;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 16 / 9;
+      background: #0b1220;
+    }
+
     /* DOWNLOAD GRID */
     .dl-grid {
       display: grid;
@@ -504,6 +523,7 @@
         <span>K<span class="dot">.</span>O</span>
       </a>
       <nav class="nav-links" aria-label="Main navigation">
+        <a href="#demo">Demo</a>
         <a href="#downloads">Downloads</a>
         <a href="#features">Features</a>
         <a href="#install">Install Guide</a>
@@ -568,6 +588,19 @@
             <span></span><span></span><span></span><span></span><span></span><span></span>
           </div>
         </div>
+      </div>
+    </section>
+
+    <section id="demo" class="container demo-section">
+      <div class="sec-head">
+        <h2>See K.O in action</h2>
+        <p>A 48-second tour of instant math, the command palette, notes, focus timer, tab overview, and themes.</p>
+      </div>
+      <div class="demo-frame">
+        <video controls playsinline preload="metadata" poster="./ko-browser-demo-poster.jpg" aria-label="K.O Browser feature demo video">
+          <source src="./ko-browser-demo.mp4" type="video/mp4" />
+          <a href="./ko-browser-demo.mp4">Watch the K.O Browser demo video</a>
+        </video>
       </div>
     </section>
 

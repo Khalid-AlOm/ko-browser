@@ -539,7 +539,7 @@
     <section class="hero container">
       <div class="eyebrow">
         <span class="pulse" aria-hidden="true"></span>
-        <span id="version-badge">K.O Browser v2.0.0 · macOS &amp; Windows</span>
+        <span id="version-badge">K.O Browser v2.0.1 · macOS &amp; Windows</span>
       </div>
 
       <h1>Fast. Focused.<br /><span class="accent">Knockout</span> browsing.</h1>
@@ -716,7 +716,7 @@
         <div class="guide-pane" id="guide-mac">
           <div class="step"><span class="step-num">1</span><p>Download the <strong>.dmg</strong> for your Mac (<strong>Apple Silicon</strong> for M1–M4, or <strong>Intel</strong> for older Macs).</p></div>
           <div class="step"><span class="step-num">2</span><p>Open the downloaded disk image and drag <strong>K.O</strong> into your <strong>Applications</strong> folder.</p></div>
-          <div class="step"><span class="step-num">3</span><p>If macOS shows an unverified developer prompt on first launch, <strong>right-click K.O → Open → Open</strong> (or allow it in <strong>System Settings → Privacy &amp; Security</strong>).</p></div>
+          <div class="step"><span class="step-num">3</span><p>The build is ad-hoc signed (free distribution, not notarized by Apple). On first launch, if macOS blocks it, open <strong>System Settings → Privacy &amp; Security</strong> and click <strong>Open Anyway</strong> — or run <span class="code-inline">xattr -dr com.apple.quarantine "/Applications/K.O.app"</span> in Terminal, then open K.O.</p></div>
         </div>
         <div class="guide-pane" id="guide-win" hidden>
           <div class="step"><span class="step-num">1</span><p>Download <strong>K.O Setup .exe</strong> (or <strong>Portable .exe</strong> if you prefer no installation).</p></div>
@@ -747,7 +747,7 @@
          your real macOS (.dmg/.zip) and Windows (.exe) installers!
          ============================================================ */
       var GITHUB_REPO = 'Khalid-AlOm/ko-browser';
-      var DEFAULT_VERSION = '2.0.0';
+      var DEFAULT_VERSION = '2.0.1';
 
       var isConfigured = GITHUB_REPO && GITHUB_REPO.indexOf('YOUR_USERNAME') === -1;
       var releasesUrl = isConfigured

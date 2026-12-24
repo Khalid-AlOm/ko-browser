@@ -2,7 +2,7 @@
   "name": "ko-browser",
   "productName": "K.O",
   "author": "K.O",
-  "version": "2.0.0",
+  "version": "2.0.1",
   "description": "K.O — A fast, minimal, precision-crafted browser",
   "electronVersion": "45.2.1",
   "main": "electron/main.js",
